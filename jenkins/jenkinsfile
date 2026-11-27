@@ -1,0 +1,34 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout(true)
+    }
+
+    stages {
+
+        stage('Clone GitHub') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Verifica Docker') {
+            steps {
+                sh 'docker version'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t banking-backend-jenkins:v1 ./microservizi-compose/backend'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t banking-frontend-jenkins:v1 ./microservizi-compose/frontend'
+            }
+        }
+    }
+}
